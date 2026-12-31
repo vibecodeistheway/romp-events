@@ -25,8 +25,11 @@ const save = (p, v) => writeFile(file(p), JSON.stringify(v, null, 2) + "\n");
 export function pageProblem(html, title) {
   const text = stripHtml(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")).toLowerCase();
   const all = html.toLowerCase();
+  // Some sites send GitHub's servers an almost empty "checking your browser"
+  // page. That says nothing about the event, so it isn't a reason to drop it.
+  if (text.length < 1000) return `page can't be read: the site sent a blocked or empty page (${text.length} letters)`;
   const words = title.toLowerCase().match(/[a-z]{4,}/g) ?? [];
-  if (words.length && words.filter((w) => all.includes(w)).length / words.length < 0.6) return "page no longer mentions it";
+  if (words.length && words.filter((w) => all.includes(w)).length / words.length < 0.6) return `page no longer mentions it (${text.length} letters read)`;
   if (/(event|session|programme|tour|show|exhibition|workshop) (has been|is|was) (cancelled|postponed)/.test(text)) return "page says it is cancelled or postponed";
   return null;
 }

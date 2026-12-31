@@ -24,9 +24,11 @@ test("what gets left out", () => {
 });
 test("unknown price is never called free", () => assert.equal(toEntry({ ...ev, priceMin: null, priceMax: null }, at, "2027-01-04").free, false));
 test("hand-picked pages", () => {
-  assert.equal(pageProblem("<h1>Friday Stargazing</h1>", "Friday Stargazing"), null);
-  assert.match(pageProblem("<h1>Page not found</h1>", "Friday Stargazing"), /no longer/);
-  assert.match(pageProblem("<h1>Friday Stargazing</h1>This session is cancelled", "Friday Stargazing"), /cancelled/);
+  const page = "Plan your visit to the centre. ".repeat(50);
+  assert.equal(pageProblem("<h1>Friday Stargazing</h1>" + page, "Friday Stargazing"), null);
+  assert.match(pageProblem("<h1>Page not found</h1>" + page, "Friday Stargazing"), /no longer/);
+  assert.match(pageProblem("<h1>Friday Stargazing</h1>This session is cancelled. " + page, "Friday Stargazing"), /cancelled/);
+  assert.match(pageProblem("<h1>Checking your browser</h1>", "Friday Stargazing"), /can't be read/);
 });
 test("onePA link ends in the product code", () => assert.equal(pageUrl({ name: "Cairnhill CNY Carnival 2027", product_code: "52577698" }), "https://www.onepa.gov.sg/events/cairnhill-cny-carnival-2027-52577698"));
 test("vague venues aren't searched for", () => assert.deepEqual(queriesFor({ venue: "Open space", organiser: "Fengshan Pine RN" }), []));

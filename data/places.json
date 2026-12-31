@@ -1,0 +1,57 @@
+{
+  "310 yishun ring road": {
+    "lat": 1.43226,
+    "lon": 103.84121
+  },
+  "410a northshore drive": {
+    "lat": 1.41771,
+    "lon": 103.90582
+  },
+  "742 bedok reservoir road": {
+    "lat": 1.33818,
+    "lon": 103.92215
+  },
+  "84a redhill lane": null,
+  "976 hougang st 91": {
+    "lat": 1.37732,
+    "lon": 103.88038
+  },
+  "ace the place community centre": {
+    "lat": 1.42747,
+    "lon": 103.79216
+  },
+  "ace the place community club": null,
+  "cairnhill community club": {
+    "lat": 1.31046,
+    "lon": 103.8389
+  },
+  "changi beach park": {
+    "lat": 1.3912,
+    "lon": 103.99154
+  },
+  "digitallyus centre": null,
+  "fernvale community club": {
+    "lat": 1.39171,
+    "lon": 103.87699
+  },
+  "geylang west community club": {
+    "lat": 1.31563,
+    "lon": 103.87242
+  },
+  "hong kah north community club": {
+    "lat": 1.35926,
+    "lon": 103.74954
+  },
+  "katong park": {
+    "lat": 1.29789,
+    "lon": 103.88642
+  },
+  "radin mas community club": {
+    "lat": 1.2759,
+    "lon": 103.81972
+  },
+  "siglap community club": {
+    "lat": 1.32146,
+    "lon": 103.91324
+  }
+}

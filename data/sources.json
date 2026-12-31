@@ -1,0 +1,33 @@
+[
+  {
+    "id": "sdc",
+    "name": "Singapore Discovery Centre (Defence Collective Singapore)",
+    "url": "https://tickets.defencecollectivesg.com/en/discovery-centre",
+    "method": "fever"
+  },
+  {
+    "id": "changi",
+    "name": "Changi Airport & Jewel",
+    "url": "https://www.changiairport.com/en/happenings/events-directory.html",
+    "method": "jsonld"
+  },
+  {
+    "id": "expo",
+    "name": "Singapore EXPO",
+    "url": "https://www.singaporeexpo.com.sg/events/",
+    "method": "expo"
+  },
+  {
+    "id": "babyland",
+    "name": "Babyland",
+    "url": "https://babyland.com.sg/babyland-fair-location",
+    "method": "jsonld",
+    "kidsOnly": true
+  },
+  {
+    "id": "onepa",
+    "name": "onePA (community centres)",
+    "url": "https://www.onepa.gov.sg/events",
+    "method": "onepa"
+  }
+]

@@ -68,9 +68,12 @@ async function main() {
     let problem;
     try { problem = pageProblem(await getText(e.url), e.title); } catch (err) { problem = `page can't be read: ${err.message}`; }
     if (!problem) { entries.push({ ...e, dates, checked: today }); continue; }
-    const last = previous.events.find((p) => p.id === e.id && p.checked >= addDays(today, -KEEP_DAYS));
-    if (last && problem.startsWith("page can't")) entries.push({ ...last, dates });
-    lines.push(`- ? ${e.title}: ${problem}${last && problem.startsWith("page can't") ? " (kept for now)" : " (left out)"}`);
+    // Can't be read from here (a blocked site, or one that needs a browser):
+    // keep it while someone confirmed it recently, with the date they did.
+    const confirmed = [e.checked, previous.events.find((p) => p.id === e.id)?.checked].filter(Boolean).sort().at(-1);
+    const keep = problem.startsWith("page can't") && confirmed >= addDays(today, -KEEP_DAYS);
+    if (keep) entries.push({ ...e, dates, checked: confirmed });
+    lines.push(`- ? ${e.title}: ${problem} (${keep ? `kept, last confirmed ${confirmed}` : "left out"})`);
   }
 
   const seen = new Set();

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { toEntry } from "../scripts/convert.mjs";
 import { pageProblem } from "../scripts/update.mjs";
+import { expand, GUIDES } from "../scripts/add.mjs";
 import { pageUrl } from "../scripts/adapters/onepa.mjs";
 import { changiPlace, queriesFor } from "../scripts/places.mjs";
 
@@ -34,3 +35,5 @@ test("onePA link ends in the product code", () => assert.equal(pageUrl({ name: "
 test("vague venues aren't searched for", () => assert.deepEqual(queriesFor({ venue: "Open space", organiser: "Fengshan Pine RN" }), []));
 test("an event away from its organiser isn't pinned at the organiser", () => assert.deepEqual(queriesFor({ venue: "DigitallyUS Centre", organiser: "ACE The Place CC" }), ["DigitallyUS Centre"]));
 test("a Changi terminal beats the word Jewel", () => assert.equal(changiPlace("T3 Public, Level B2, near Jewel").lat, 1.3563));
+test("from, to and days become dates", () => assert.deepEqual(expand({ id: "a", from: "2027-01-22", to: "2027-01-31", days: [5, 6, 0] }).dates, ["2027-01-22", "2027-01-23", "2027-01-24", "2027-01-29", "2027-01-30", "2027-01-31"]));
+test("guide sites can't be the source", () => { assert.ok(GUIDES.test("https://www.sassymamasg.com/x")); assert.ok(!GUIDES.test("https://www.nparks.gov.sg/x")); });

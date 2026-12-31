@@ -13,7 +13,7 @@ updates the app.
 | File | What it's for |
 |---|---|
 | `data/sources.json` | Sites read automatically: onePA, Changi and Jewel, Singapore EXPO, Babyland, Singapore Discovery Centre |
-| `data/handpicked.json` | Events added by hand. Each stays only while its own page is up and still mentions it |
+| `data/handpicked.json` | Events found by reading organisers' pages, added with `node scripts/add.mjs new.json`. Each stays while its page still mentions it. If the page can't be read from GitHub, it stays for 6 days after it was last confirmed |
 | `data/places.json` | Venue locations already looked up |
 
 Library events aren't here because the app reads NLB's calendar itself.
